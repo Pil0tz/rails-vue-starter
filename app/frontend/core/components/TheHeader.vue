@@ -1,18 +1,17 @@
 <template>
-  <header class="bg-white shadow">
+  <header class="border-b border-border shadow-sm">
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between h-16">
         <div class="flex items-center">
-          <iLink href="/" class="text-xl font-bold text-gray-900">
-            Rails Vue Starter
-          </iLink>
+          <iLink href="/" class="text-xl font-bold text-foreground"> Rails Vue Starter </iLink>
         </div>
 
         <div class="flex items-center space-x-4">
-          <iLink href="/" class="text-gray-700 hover:text-gray-900">
-            Home
-          </iLink>
+          <Button as-child variant="ghost">
+            <iLink href="/"> Home </iLink>
+          </Button>
           <!-- Add more nav links here -->
+          <DarkModeToggle />
         </div>
       </div>
     </nav>
@@ -20,5 +19,5 @@
 </template>
 
 <script setup>
-// Header-specific logic
+import DarkModeToggle from './DarkModeToggle.vue'
 </script>

@@ -25,11 +25,6 @@ export default function () {
 
       app.use(plugin)
       app.use(vuetifyPlugin)
-
-      // Register global Inertia components
-      app.component('iHead', Head)
-      app.component('iLink', Link)
-
       app.mount(el)
     },
   })

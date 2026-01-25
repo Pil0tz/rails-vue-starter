@@ -1,18 +1,35 @@
+// Standard vue/vite/ruby plugins
 import { defineConfig } from 'vite'
 import { fileURLToPath, URL } from 'node:url'
 import RubyPlugin from 'vite-plugin-ruby'
 import vue from '@vitejs/plugin-vue'
-import FullReload from 'vite-plugin-full-reload'
+
+// Styling plugins
 import vuetify from 'vite-plugin-vuetify'
 import tailwindcss from '@tailwindcss/vite'
+
+// Development + boilerplate plugins
+import FullReload from 'vite-plugin-full-reload'
+import Components from 'unplugin-vue-components/vite'
+import { VuetifyResolver } from 'unplugin-vue-components/resolvers'
+import { InertiaResolver } from './app/frontend/plugins/inertia-resolver.js'
+
 
 export default defineConfig({
   plugins: [
     RubyPlugin(),
     vue(),
     vuetify({ autoImport: true }),
-    tailwindcss(),
     FullReload(['config/routes.rb', 'app/views/**/*'], { delay: 200 }),
+    tailwindcss(),
+    Components({
+      resolvers: [VuetifyResolver(), InertiaResolver()],
+      dirs: [
+        fileURLToPath(new URL('./app/frontend/core/components', import.meta.url)),
+        fileURLToPath(new URL('./app/frontend/modules/*/components', import.meta.url)),
+      ],
+      dts: 'components.d.ts',
+    })
   ],
   resolve: {
     alias: {

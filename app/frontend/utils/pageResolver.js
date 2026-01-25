@@ -2,8 +2,8 @@
  * Resolves Inertia page components from the modules directory structure
  *
  * Expected page name formats from Rails:
- * - 'home/views/HomePage' -> src/modules/home/views/HomePage.vue
- * - 'admin/views/UserList' -> src/modules/admin/views/UserList.vue
+ * - 'home/views/HomePage' -> frontend/modules/home/views/HomePage.vue
+ * - 'admin/views/UserList' -> frontend/modules/admin/views/UserList.vue
  */
 export async function resolvePageComponent(name) {
   const pages = import.meta.glob('../modules/**/views/*.vue')

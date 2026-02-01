@@ -62,3 +62,5 @@ end
 gem "vite_rails", "~> 3.0"
 
 gem "inertia_rails", "~> 3.16"
+
+gem "devise", "~> 5.0"
